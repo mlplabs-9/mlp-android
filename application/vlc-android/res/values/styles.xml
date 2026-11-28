@@ -26,7 +26,7 @@
         <item name="colorPrimary">@color/orange800</item>
         <item name="colorPrimaryDark">@color/orange700</item>
         <item name="colorSecondary">@color/orange800</item>
-        <item name="colorOnSecondary">@color/grey50</item>
+        <item name="colorOnSecondary">@color/white</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorAccent">@color/orange800</item>
         <item name="windowActionModeOverlay">true</item>
@@ -51,7 +51,7 @@
         <item name="round_background">@drawable/round_background</item>
         <item name="bottom_sheet_background">@color/white</item>
         <item name="bookmark_background">@color/white_transparent_90</item>
-        <item name="bottom_sheet_radius">16dp</item>
+        <item name="bottom_sheet_radius">12dp</item>
         <item name="bottom_navigation_color">@color/grey700</item>
         <item name="header_background">@color/whitetransparent_ea</item>
         <item name="background_default_darker">@color/grey200</item>
@@ -108,6 +108,11 @@
         <item name="about_text_primary">@color/black</item>
         <item name="widget_preview_rounded_bg">@drawable/rounded_top_corners_left_background</item>
         <item name="sliderStyle">@style/VLC.Slider</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/mlp_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_mlp_splash</item>
     </style>
 
     <style name="VLC.Slider" parent="Widget.MaterialComponents.Slider">
@@ -223,9 +228,9 @@
         <item name="colorPrimaryDark">@color/transparent</item>
         <item name="colorAccent">@color/orange600</item>
         <item name="colorSecondary">@color/orange600</item>
-        <item name="colorOnSecondary">@color/grey50</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorControlHighlight">@color/orange500</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorControlHighlight">@color/white_transparent_30</item>
         <item name="colorControlNormal">@color/grey300</item>
 
         <item name="windowActionModeOverlay">true</item>
@@ -243,9 +248,9 @@
         <item name="audio_seek_bar">@drawable/audio_seekbar_black</item>
         <item name="mini_visualizer_color">@color/white_transparent_75</item>
         <item name="round_background">@drawable/round_background_dark</item>
-        <item name="bottom_sheet_background">@color/grey875</item>
+        <item name="bottom_sheet_background">@color/grey900</item>
         <item name="bookmark_background">@color/black_transparent_80</item>
-        <item name="bottom_sheet_radius">16dp</item>
+        <item name="bottom_sheet_radius">12dp</item>
         <item name="bottom_navigation_color">@color/grey500</item>
         <item name="header_background">@color/dark_background</item>
         <item name="background_default_darker">@color/grey875</item>
@@ -303,6 +308,11 @@
         <item name="about_text_primary">@color/orange500</item>
         <item name="widget_preview_rounded_bg">@drawable/rounded_top_corners_left_background_dark</item>
         <item name="sliderStyle">@style/VLC.Slider.Dark</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/mlp_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_mlp_splash</item>
     </style>
 
 
@@ -489,6 +499,8 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/mlp_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_mlp_splash</item>
     </style>
 
     <style name="Theme.VLC.Player" parent="Theme.VLC.Player.7" />

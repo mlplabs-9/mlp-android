@@ -6,12 +6,20 @@
                                       android:title="@string/interface_prefs_screen">
 
     <ListPreference
-            android:defaultValue="-1"
+            android:defaultValue="1"
             android:key="app_theme"
             android:title="@string/daynight_title"
             android:summary="%s"
             android:entries="@array/daynight_mode_entries"
             android:entryValues="@array/daynight_mode_values"/>
+
+    <ListPreference
+            android:defaultValue="modern"
+            android:key="mlp_ui_style"
+            android:title="@string/mlp_ui_style_title"
+            android:summary="%s"
+            android:entries="@array/mlp_ui_style_entries"
+            android:entryValues="@array/mlp_ui_style_values"/>
 
     <CheckBoxPreference
             app:singleLineTitle="false"

@@ -1121,6 +1121,8 @@ fun BaseActivity.applyTheme() {
         }
     }
     AppCompatDelegate.setDefaultNightMode(Integer.valueOf(string!!))
+    val mlpUiStyle = settings.getString("mlp_ui_style", "modern")
+    theme.applyStyle(if (mlpUiStyle == "classic") R.style.ThemeOverlay_MLP_Classic else R.style.ThemeOverlay_MLP_Modern, true)
 }
 
 fun getTvIconRes(mediaLibraryItem: MediaLibraryItem) = when (mediaLibraryItem.itemType) {
