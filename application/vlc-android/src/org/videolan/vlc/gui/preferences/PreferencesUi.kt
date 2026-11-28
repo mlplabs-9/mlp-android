@@ -167,8 +167,7 @@ class PreferencesUi : BasePreferenceFragment(), SharedPreferences.OnSharedPrefer
                 UiTools.restartDialog(requireActivity())
             }
             "mlp_ui_style" -> {
-                (activity as PreferencesActivity).setRestart()
-                UiTools.restartDialog(requireActivity())
+                activity?.recreate()
             }
             LIST_TITLE_ELLIPSIZE -> {
                 Settings.listTitleEllipsize = sharedPreferences.getString(LIST_TITLE_ELLIPSIZE, "0")?.toInt() ?: 0

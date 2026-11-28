@@ -5,7 +5,7 @@
         android:gravity="center_vertical|fill_horizontal">
         <shape android:shape="rectangle">
             <size android:height="4dp" />
-            <solid android:color="@color/grey200transparent" />
+            <solid android:color="@color/white_transparent_30" />
         </shape>
     </item>
     <item
@@ -14,7 +14,7 @@
         <clip>
             <shape android:shape="rectangle">
                 <size android:height="4dp" />
-                <solid android:color="@color/grey200transparent" />
+                <solid android:color="@color/white_transparent_60" />
             </shape>
         </clip>
     </item>
@@ -24,7 +24,7 @@
         <clip>
             <shape android:shape="rectangle">
                 <size android:height="4dp" />
-                <solid android:color="@color/orange800" />
+                <solid android:color="@color/white" />
             </shape>
         </clip>
     </item>

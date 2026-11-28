@@ -43,7 +43,7 @@
     <string name="play_as_video">वीडियो की तरह चलायें</string>
     <string name="return_to_video">वीडियो को पुनर्निर्माण करने के लिए कवर को लंबा टैप करें</string>
     <string name="video_app_switch_title">पृष्ठभूमि / चित्र के अंदर चित्र मोड</string>
-    <string name="video_app_switch_summary">वीएलसी व्यवहार का चयन करें जब आप वीडियो प्लेबैक से अन्य एप्लिकेशन पर स्विच करते हैं</string>
+    <string name="video_app_switch_summary">MLP व्यवहार का चयन करें जब आप वीडियो प्लेबैक से अन्य एप्लिकेशन पर स्विच करते हैं</string>
     <string name="play_pip_title">वीडियो को चित्र के अंदर चित्र मोड में चलाये</string>
     <string name="play_as_audio_background">वीडियो को पृष्ठभूमि में चलाये</string>
     <string name="insert_next">अगला इसे चलाएं</string>
@@ -202,7 +202,7 @@
     <string name="streams">धाराएं</string>
     <string name="open_mrl_dialog_msg">नेटवर्क पता बताएं : उदाहरण : http://, mms:// या rtsp://</string>
     <string name="encountered_error_title">प्लेबैक में त्रुटि</string>
-    <string name="encountered_error_message">वीएलसी को इस कलाकृति के साथ किसी गड़बड़ का सामना करना पड़ा।\nकलाकृति समूह को तरोताजा करके देखें।</string>
+    <string name="encountered_error_message">MLP को इस कलाकृति के साथ किसी गड़बड़ का सामना करना पड़ा।\nकलाकृति समूह को तरोताजा करके देखें।</string>
     <string name="invalid_location">फाइल \'%1$s\' को नहीं चलाया जा सकता।</string>
     <string name="missing_location">यह कलाकृति जिस भण्डार में है वह उपलब्ध नहीं है इसलिए इसे नहीं चला सकते।</string>
 
@@ -244,11 +244,11 @@
     <string name="hold_to_stop">रोकने के लिए पकड़ें रखें</string>
 
     <!-- About -->
-    <string name="app_name_full">ऐंडरॉयड के लिए VLC</string>
+    <string name="app_name_full">ऐंडरॉयड के लिए MediaLAN Player</string>
     <string name="revision">संशोधन</string>
     <string name="about">परिचय</string>
     <string name="authors">निर्मातागण</string>
-    <string name="vlc_authors">और VLC रचयिता</string>
+    <string name="vlc_authors">और MLP रचयिता</string>
     <string name="is_signed_by">सत्यापन कर्त्ता</string>
     <string name="libraries">मण्डलियाँ</string>
     <string name="feedback_forum">प्रतिक्रिया मंच</string>
@@ -444,7 +444,7 @@
     <string name="permission_ask_again">अनुमति प्रदान करें</string>
     <string name="pick_file">फाइल चुनें</string>
     <string name="permission_not_granted">अनुमति नहीं मिली</string>
-    <string name="exit_app">VLC बन्द करें</string>
+    <string name="exit_app">MLP बन्द करें</string>
     <!-- Plugins -->
     <string name="plugins">प्लग-इन्स</string>
     <string name="download_on_device">डाउनलोड करें</string>
@@ -518,8 +518,8 @@
     <string name="videos_groups_title">वीडियो समूह</string>
     <string name="video_remote_enable">रिमोट कंट्रोल मोड में जायें</string>
     <string name="removed_from_playlist_anonymous">प्लेलिस्ट से हटाए गए आइटम</string>
-    <string name="welcome_title">वीएलसी आपका स्वागत करता है!</string>
-    <string name="onboarding_all_set">वीएलसी अब तैयार है!</string>
+    <string name="welcome_title">MLP आपका स्वागत करता है!</string>
+    <string name="onboarding_all_set">MLP अब तैयार है!</string>
     <string name="light_theme">गोरा रंगरूप</string>
     <string name="add">जोड़ें</string>
     <string name="add_to_new_playlist">नयी प्लेलिस्ट में जोड़ें</string>
@@ -554,8 +554,8 @@
     <string name="recently_played">हाल ही में चलाये गए</string>
     <string name="recently_added">हाल ही में जोडें गए</string>
     <string name="playback_multiple_errors">एक साथ कई सारी कलाकृतियाँ नहीं चलायी जा सकतीं</string>
-    <string name="clear_media_db_message">वीएलसी सेटिंगें छोड़कर आपकी सभी गतिविधियाँ, बूक्मार्क और प्लेलिस्टें मिट जायेंगी।</string>
-    <string name="clear_app_data_message">आपकी सभी गतिविधियाँ, बूक्मार्क, प्लेलिस्टें और वीएलसी की सेटिंगें मिट जायेंगी।</string>
+    <string name="clear_media_db_message">MLP सेटिंगें छोड़कर आपकी सभी गतिविधियाँ, बूक्मार्क और प्लेलिस्टें मिट जायेंगी।</string>
+    <string name="clear_app_data_message">आपकी सभी गतिविधियाँ, बूक्मार्क, प्लेलिस्टें और MLP की सेटिंगें मिट जायेंगी।</string>
     <string name="video_information">वीडियो परिचय</string>
 
     <string name="resolution_value">%1$dx%2$d</string>
@@ -586,8 +586,8 @@
     <string name="sub_result_by_name_season">सीजन %s</string>
     <string name="sub_result_by_name_episode">एपिसोड %s</string>
     <string name="sub_result_by_file">फाइल ढूंढने पर ये मिला</string>
-    <string name="donate">वीएलसी की सहायता करें</string>
-    <string name="tip_jar">वीएलसी की सहायता करें</string>
+    <string name="donate">MLP की सहायता करें</string>
+    <string name="tip_jar">MLP की सहायता करें</string>
     <string name="thank_you">धन्यवाद</string>
     <string name="mark_as_played">चला हुआ चिन्हित करें</string>
     <string name="mark_as_not_played">बिना चला हुआ चिन्हित करें</string>
@@ -612,7 +612,7 @@
     <string name="browser_show_missing_media">जो न मिल रही हों उनको भी दिखायें?</string>
     <string name="stop_unpaubale">ये कलाकृति चलना रुक नहीं रही है। बंद कर दें?</string>
     <string name="add_to_existing_playlist">पहले से बनी हुई प्लेलिस्ट में जोड़ें</string>
-    <string name="start_vlc">वीएलसी चलायें</string>
+    <string name="start_vlc">MLP चलायें</string>
     <string name="jump_delay_summary">%s सेकण्ड</string>
     <string name="move_up">ऊपर खिसकाएं</string>
     <string name="move_down">नीचे खिसकाएं</string>
@@ -643,7 +643,7 @@
     <string name="widget_type_normal">सामान्य</string>
     <string name="widget_type_circle">गोला</string>
     <string name="widget_type_large">बड़ा</string>
-    <string name="open_vlc">वीएलसी खोलें</string>
+    <string name="open_vlc">MLP खोलें</string>
     <string name="playing">अभी चल रहा(ही) है</string>
     <string name="disable_track">ये पगडन्डी बंद करें</string>
     <string name="ascending">छोटे से बड़े की ओर</string>

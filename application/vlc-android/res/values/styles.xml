@@ -349,9 +349,18 @@
 
     <style name="Theme.VLC.Onboarding" parent="Theme.VLC.Onboarding.7"/>
     <style name="Theme.VLC.Onboarding.7" parent="Theme.VLC.Black">
-        <item name="background_default">@color/onboarding_grey</item>
+        <item name="background_default">@color/black</item>
+        <item name="background_actionbar">@color/black</item>
+        <item name="android:windowBackground">@color/black</item>
         <item name="colorControlNormal">@color/white</item>
-        <item name="background_actionbar">@color/onboarding_grey</item>
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorSecondary">@color/white</item>
+        <item name="colorAccent">@color/white</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/grey400</item>
     </style>
 
     <style name="Theme.VLC.TV" parent="Theme.Leanback">

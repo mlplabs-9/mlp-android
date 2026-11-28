@@ -51,6 +51,7 @@ import org.videolan.vlc.viewmodels.DisplaySettingsViewModel
 abstract class BaseActivity : AppCompatActivity() {
 
     private var startColor: Int = 0
+    private var mlpAppliedUiStyle: String? = null
     lateinit var settings: SharedPreferences
     private var lastDisplayedOTPCode = ""
     var windowLayoutInfo: WindowLayoutInfo? = null
@@ -101,6 +102,7 @@ abstract class BaseActivity : AppCompatActivity() {
         }
         /* Theme must be applied before super.onCreate */
         applyTheme()
+        mlpAppliedUiStyle = settings.getString("mlp_ui_style", "modern")
         super.onCreate(savedInstanceState)
         if (UiTools.currentNightMode != resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
             UiTools.invalidateBitmaps()
@@ -145,6 +147,12 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        val currentMlpUiStyle = settings.getString("mlp_ui_style", "modern")
+        if (mlpAppliedUiStyle != null && mlpAppliedUiStyle != currentMlpUiStyle) {
+            mlpAppliedUiStyle = currentMlpUiStyle
+            recreate()
+            return
+        }
         Permissions.emptyCache()
     }
 
