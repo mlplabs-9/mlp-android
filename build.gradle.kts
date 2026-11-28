@@ -18,7 +18,7 @@ val remoteAccessVersions = Properties().apply {
     file("buildsystem/remoteaccess.properties").inputStream().use { load(it) }
 }
 
-extra["appId"] = "org.videolan.vlc"
+extra["appId"] = "com.play.media"
 extra["versionCode"] = versionCodeVal
 extra["vlcMajorVersion"] = vlcMajorVersionVal
 extra["versionName"] = if (vlcMajorVersionVal == 3) "3.7.2" else "4.0.0-preview - $versionCodeVal"
