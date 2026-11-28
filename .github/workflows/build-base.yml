@@ -1,0 +1,64 @@
+name: Build Base VLC APK
+
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-base-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Install Android SDK 36 and Accept Licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Detect Gradle version
+        id: gradle_ver
+        run: |
+          VER=$(grep -E '^GRADLE_VERSION=' buildsystem/compile.sh 2>/dev/null | head -n 1 | cut -d'=' -f2 | awk '{print $1}' | tr -d '"' | tr -d "'")
+          if [ -z "$VER" ]; then VER="9.4.1"; fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Using Gradle version: $VER"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ steps.gradle_ver.outputs.version }}
+
+      - name: Build Base APK (Pre-built LibVLC via Maven)
+        run: |
+          TASK="assembleDev"
+          AVAILABLE=$(gradle :application:app:tasks --all --console=plain | awk '{print $1}' | sed 's/^.*://' | grep -iE '^assemble.*dev$' || true)
+          echo "Available dev tasks:"
+          echo "$AVAILABLE"
+          if ! echo "$AVAILABLE" | grep -qx "$TASK"; then
+            TASK=$(echo "$AVAILABLE" | head -n 1)
+          fi
+          if [ -z "$TASK" ]; then
+            TASK="assembleDebug"
+          fi
+          echo "Running Gradle task: :application:app:$TASK"
+          gradle ":application:app:$TASK" --no-daemon --stacktrace
+
+      - name: Find Generated APKs
+        run: |
+          find application/app/build/outputs/apk -name "*.apk" -ls
+
+      - name: Upload Base APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VLC-Base-APK
+          path: application/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
