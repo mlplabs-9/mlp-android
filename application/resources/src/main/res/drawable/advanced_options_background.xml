@@ -5,8 +5,8 @@
     <solid android:color="@color/playerbackground">
     </solid>
     <corners
-            android:topLeftRadius="4dp"
-            android:bottomLeftRadius="4dp">
+            android:topLeftRadius="?attr/mlp_corner_radius"
+            android:bottomLeftRadius="?attr/mlp_corner_radius">
     </corners>
 
 </shape>

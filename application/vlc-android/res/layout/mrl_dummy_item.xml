@@ -32,7 +32,7 @@
             android:background="?attr/card_background"
             android:foreground="?android:attr/selectableItemBackground"
             android:longClickable="true"
-            app:cardCornerRadius="8dp"
+            app:cardCornerRadius="?attr/mlp_corner_radius"
             app:cardElevation="0dp"
             app:strokeColor="?attr/card_border"
             app:strokeWidth="1dp">

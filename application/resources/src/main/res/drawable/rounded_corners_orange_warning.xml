@@ -27,7 +27,7 @@
         android:shape="rectangle">
     <stroke android:width="2dp" android:color="@color/orange_800_transparent_20">
     </stroke>
-    <corners android:radius="8dp">
+    <corners android:radius="?attr/mlp_corner_radius">
     </corners>
 
 </shape>

@@ -110,9 +110,10 @@
         <item name="sliderStyle">@style/VLC.Slider</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="fontFamily">sans-serif</item>
-        <item name="mlp_corner_radius">12dp</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/mlp_splash_bg</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_mlp_splash</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
     </style>
 
     <style name="VLC.Slider" parent="Widget.MaterialComponents.Slider">
@@ -310,9 +311,10 @@
         <item name="sliderStyle">@style/VLC.Slider.Dark</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="fontFamily">sans-serif</item>
-        <item name="mlp_corner_radius">12dp</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/mlp_splash_bg</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/ic_mlp_splash</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
     </style>
 
 
@@ -396,6 +398,8 @@
         <item name="empty_title">@color/grey300</item>
         <item name="selectableItemBackground">?android:attr/selectableItemBackground</item>
         <item name="selectableItemBackgroundBorderless">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
     </style>
     
     
@@ -499,6 +503,8 @@
         <item name="android:colorAccent">@color/orange500</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsTranslucent">true</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
     </style>
 
     <style name="Theme.VLC.Transparent.NoUI" parent="Theme.VLC.Transparent">
@@ -557,6 +563,8 @@
         <item name="player_icon_color">@color/grey50</item>
         <item name="background_audio_tips">@color/white_transparent_95</item>
         <item name="audio_seek_bar">@drawable/audio_seekbar_black</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
     </style>
 
     <style name="VLCTransparentTheme" parent="VLCTransparentThemeLight" />
@@ -666,10 +674,12 @@
 
     <style name="VLC.Onboarding.Button.Next" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">?attr/mlp_corner_radius</item>
     </style>
 
     <style name="VLC.Tips.Button.Next" parent="Widget.MaterialComponents.Button">
         <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">?attr/mlp_corner_radius</item>
     </style>
 
 
@@ -823,7 +833,7 @@
     </style>
 
     <style name="VLCCardView" parent="@style/Widget.MaterialComponents.CardView">
-        <item name="cardCornerRadius">4dp</item>
+        <item name="cardCornerRadius">?attr/mlp_corner_radius</item>
         <item name="background">?attr/card_background</item>
         <item name="android:foreground">?android:attr/selectableItemBackground</item>
         <item name="android:clickable">true</item>

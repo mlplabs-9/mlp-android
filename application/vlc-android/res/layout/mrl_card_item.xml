@@ -37,7 +37,7 @@
 
     <com.google.android.material.card.MaterialCardView
             style="@style/Widget.MaterialComponents.CardView"
-            app:cardCornerRadius="8dp"
+            app:cardCornerRadius="?attr/mlp_corner_radius"
             app:cardElevation="0dp"
             app:strokeColor="?attr/card_border"
             app:strokeWidth="1dp"

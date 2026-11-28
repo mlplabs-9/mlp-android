@@ -4,7 +4,7 @@
         android:shape="rectangle">
     <solid android:color="@color/playerbackground">
     </solid>
-    <corners android:radius="5dp">
+    <corners android:radius="?attr/mlp_corner_radius">
     </corners>
 
 </shape>

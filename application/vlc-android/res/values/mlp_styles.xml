@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Shape Appearances -->
     <style name="ShapeAppearance.MLP.Small.Modern" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">8dp</item>
+        <item name="cornerSize">12dp</item>
     </style>
     <style name="ShapeAppearance.MLP.Medium.Modern" parent="ShapeAppearance.MaterialComponents.MediumComponent">
         <item name="cornerFamily">rounded</item>
@@ -26,19 +27,161 @@
         <item name="cornerSize">0dp</item>
     </style>
 
+    <!-- FAB Shape Overlays (12dp Rounded Square vs 0dp Sharp Square) -->
+    <style name="ShapeAppearance.MLP.FAB.Modern" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="ShapeAppearance.MLP.FAB.Classic" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+
+    <!-- BottomSheet Shape Overlays -->
+    <style name="ShapeAppearance.MLP.BottomSheet.Modern" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">12dp</item>
+        <item name="cornerSizeTopRight">12dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="ShapeAppearance.MLP.BottomSheet.Classic" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+
+    <!-- Buttons, FAB, CardView, Chip & TextInput Styles -->
+    <style name="Widget.MLP.Button.Modern" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.MLP.Button.Classic" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">0dp</item>
+    </style>
+
+    <style name="Widget.MLP.Button.Outlined.Modern" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.MLP.Button.Outlined.Classic" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="cornerRadius">0dp</item>
+    </style>
+
+    <style name="Widget.MLP.Button.Text.Modern" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.MLP.Button.Text.Classic" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="cornerRadius">0dp</item>
+    </style>
+
+    <style name="Widget.MLP.FAB.Modern" parent="Widget.MaterialComponents.FloatingActionButton">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MLP.FAB.Modern</item>
+    </style>
+    <style name="Widget.MLP.FAB.Classic" parent="Widget.MaterialComponents.FloatingActionButton">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MLP.FAB.Classic</item>
+    </style>
+
+    <style name="Widget.MLP.CardView.Modern" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">12dp</item>
+    </style>
+    <style name="Widget.MLP.CardView.Classic" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">0dp</item>
+    </style>
+
+    <style name="Widget.MLP.Chip.Modern" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipCornerRadius">12dp</item>
+    </style>
+    <style name="Widget.MLP.Chip.Classic" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipCornerRadius">0dp</item>
+    </style>
+
+    <style name="Widget.MLP.TextInputLayout.Modern" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+    <style name="Widget.MLP.TextInputLayout.Classic" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">0dp</item>
+        <item name="boxCornerRadiusTopEnd">0dp</item>
+        <item name="boxCornerRadiusBottomStart">0dp</item>
+        <item name="boxCornerRadiusBottomEnd">0dp</item>
+    </style>
+
+    <!-- Bottom Sheet & AlertDialog Overlays -->
+    <style name="AppModalStyle.MLP.Modern" parent="AppModalStyle">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MLP.BottomSheet.Modern</item>
+    </style>
+    <style name="AppModalStyle.MLP.Classic" parent="AppModalStyle">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MLP.BottomSheet.Classic</item>
+    </style>
+
+    <style name="AppBottomSheetDialogTheme.MLP.Modern" parent="AppBottomSheetDialogTheme">
+        <item name="bottomSheetStyle">@style/AppModalStyle.MLP.Modern</item>
+        <item name="bottom_sheet_radius">12dp</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.MLP.Classic" parent="AppBottomSheetDialogTheme">
+        <item name="bottomSheetStyle">@style/AppModalStyle.MLP.Classic</item>
+        <item name="bottom_sheet_radius">0dp</item>
+        <item name="mlp_corner_radius">0dp</item>
+        <item name="mlp_corner_radius_small">0dp</item>
+    </style>
+
+    <style name="ThemeOverlay.MLP.Dialog.Modern" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/mlp_dialog_bg_modern</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MLP.Medium.Modern</item>
+        <item name="materialButtonStyle">@style/Widget.MLP.Button.Modern</item>
+        <item name="borderlessButtonStyle">@style/Widget.MLP.Button.Text.Modern</item>
+        <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
+    </style>
+    <style name="ThemeOverlay.MLP.Dialog.Classic" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/mlp_dialog_bg_classic</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MLP.Medium.Classic</item>
+        <item name="materialButtonStyle">@style/Widget.MLP.Button.Classic</item>
+        <item name="borderlessButtonStyle">@style/Widget.MLP.Button.Text.Classic</item>
+        <item name="mlp_corner_radius">0dp</item>
+        <item name="mlp_corner_radius_small">0dp</item>
+    </style>
+
+    <!-- Master UI Style Overlays -->
     <style name="ThemeOverlay.MLP.Modern" parent="">
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MLP.Small.Modern</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MLP.Medium.Modern</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MLP.Large.Modern</item>
+        <item name="materialButtonStyle">@style/Widget.MLP.Button.Modern</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.MLP.Button.Outlined.Modern</item>
+        <item name="borderlessButtonStyle">@style/Widget.MLP.Button.Text.Modern</item>
+        <item name="floatingActionButtonStyle">@style/Widget.MLP.FAB.Modern</item>
+        <item name="materialCardViewStyle">@style/Widget.MLP.CardView.Modern</item>
+        <item name="chipStyle">@style/Widget.MLP.Chip.Modern</item>
+        <item name="textInputStyle">@style/Widget.MLP.TextInputLayout.Modern</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MLP.Dialog.Modern</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.MLP.Dialog.Modern</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MLP.Dialog.Modern</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme.MLP.Modern</item>
         <item name="bottom_sheet_radius">12dp</item>
         <item name="mlp_corner_radius">12dp</item>
+        <item name="mlp_corner_radius_small">6dp</item>
     </style>
 
     <style name="ThemeOverlay.MLP.Classic" parent="">
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MLP.Small.Classic</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MLP.Medium.Classic</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MLP.Large.Classic</item>
+        <item name="materialButtonStyle">@style/Widget.MLP.Button.Classic</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.MLP.Button.Outlined.Classic</item>
+        <item name="borderlessButtonStyle">@style/Widget.MLP.Button.Text.Classic</item>
+        <item name="floatingActionButtonStyle">@style/Widget.MLP.FAB.Classic</item>
+        <item name="materialCardViewStyle">@style/Widget.MLP.CardView.Classic</item>
+        <item name="chipStyle">@style/Widget.MLP.Chip.Classic</item>
+        <item name="textInputStyle">@style/Widget.MLP.TextInputLayout.Classic</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.MLP.Dialog.Classic</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.MLP.Dialog.Classic</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MLP.Dialog.Classic</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme.MLP.Classic</item>
         <item name="bottom_sheet_radius">0dp</item>
         <item name="mlp_corner_radius">0dp</item>
+        <item name="mlp_corner_radius_small">0dp</item>
     </style>
 </resources>

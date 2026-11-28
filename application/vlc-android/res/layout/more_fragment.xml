@@ -79,7 +79,7 @@
                 android:layout_marginTop="8dp"
                 android:visibility="gone"
                 app:cardBackgroundColor="?attr/donate_card"
-                app:cardCornerRadius="4dp"
+                app:cardCornerRadius="?attr/mlp_corner_radius"
                 app:layout_constraintEnd_toEndOf="@+id/aboutButton"
                 app:layout_constraintStart_toStartOf="@+id/settingsButton"
                 app:layout_constraintTop_toBottomOf="@+id/settingsButton"

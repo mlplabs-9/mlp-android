@@ -3,7 +3,7 @@
         android:shape="rectangle">
     <solid android:color="@color/grey200">
     </solid>
-    <corners android:radius="8dp">
+    <corners android:radius="?attr/mlp_corner_radius">
     </corners>
 
 </shape>

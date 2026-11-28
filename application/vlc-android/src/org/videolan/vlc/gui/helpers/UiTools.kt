@@ -1097,6 +1097,8 @@ fun BaseActivity.applyTheme() {
             }
             AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO)
         }
+        val mlpUiStyleForced = settings.getString("mlp_ui_style", "modern")
+        theme.applyStyle(if (mlpUiStyleForced == "classic") R.style.ThemeOverlay_MLP_Classic else R.style.ThemeOverlay_MLP_Modern, true)
         return
     }
     if (Settings.showTvUi) {
