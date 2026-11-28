@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ShapeAppearance.MLP.Small.Modern" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+    <style name="ShapeAppearance.MLP.Medium.Modern" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="ShapeAppearance.MLP.Large.Modern" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.MLP.Small.Classic" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+    <style name="ShapeAppearance.MLP.Medium.Classic" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+    <style name="ShapeAppearance.MLP.Large.Classic" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+
+    <style name="ThemeOverlay.MLP.Modern" parent="">
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MLP.Small.Modern</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MLP.Medium.Modern</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MLP.Large.Modern</item>
+        <item name="bottom_sheet_radius">12dp</item>
+        <item name="mlp_corner_radius">12dp</item>
+    </style>
+
+    <style name="ThemeOverlay.MLP.Classic" parent="">
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MLP.Small.Classic</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MLP.Medium.Classic</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MLP.Large.Classic</item>
+        <item name="bottom_sheet_radius">0dp</item>
+        <item name="mlp_corner_radius">0dp</item>
+    </style>
+</resources>

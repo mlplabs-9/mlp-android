@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mlp_ui_style_title" translatable="false">UI Style</string>
+    <string-array name="mlp_ui_style_entries" translatable="false">
+        <item>Modern (Curved 12dp)</item>
+        <item>Classic (Sharp 0dp)</item>
+    </string-array>
+    <string-array name="mlp_ui_style_values" translatable="false">
+        <item>modern</item>
+        <item>classic</item>
+    </string-array>
+</resources>

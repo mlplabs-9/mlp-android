@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="orange50">#1a1a1a</color>
+    <color name="orange100">#2a2a2a</color>
+    <color name="orange200">#757575</color>
+    <color name="orange300">#bdbdbd</color>
+    <color name="orange400">#e0e0e0</color>
+    <color name="orange500">#ffffff</color>
+    <color name="orange600">#ffffff</color>
+    <color name="orange700">#ffffff</color>
+    <color name="orange800">#ffffff</color>
+    <color name="orange900">#ffffff</color>
+    <color name="orange500transparent">#b4ffffff</color>
+    <color name="orange500focus">#86ffffff</color>
+    <color name="orange200transparent">#64bdbdbd</color>
+    <color name="orange_800_transparent_10">#1affffff</color>
+    <color name="orange_800_transparent_20">#33ffffff</color>
+    <color name="orange_500_transparent_20">#33ffffff</color>
+    <color name="mlp_splash_bg">#000000</color>
+</resources>
