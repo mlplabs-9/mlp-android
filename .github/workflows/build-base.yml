@@ -37,20 +37,13 @@ jobs:
         with:
           gradle-version: ${{ steps.gradle_ver.outputs.version }}
 
-      - name: Build Base APK (Pre-built LibVLC via Maven)
+      - name: Prepare Virtual Subproject Directory for Maven Debug Build
         run: |
-          TASK="assembleDev"
-          AVAILABLE=$(gradle :application:app:tasks --all --console=plain | awk '{print $1}' | sed 's/^.*://' | grep -iE '^assemble.*dev$' || true)
-          echo "Available dev tasks:"
-          echo "$AVAILABLE"
-          if ! echo "$AVAILABLE" | grep -qx "$TASK"; then
-            TASK=$(echo "$AVAILABLE" | head -n 1)
-          fi
-          if [ -z "$TASK" ]; then
-            TASK="assembleDebug"
-          fi
-          echo "Running Gradle task: :application:app:$TASK"
-          gradle ":application:app:$TASK" --no-daemon --stacktrace
+          mkdir -p libvlcjni/libvlc
+
+      - name: Build Base Debug APK (Pre-built LibVLC via Maven)
+        run: |
+          gradle :application:app:assembleDebug --no-daemon
 
       - name: Find Generated APKs
         run: |
