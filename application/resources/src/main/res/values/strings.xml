@@ -323,10 +323,10 @@
     <string name="hold_to_stop">Hold to stop</string>
 
     <!-- About -->
-    <string name="app_name_full">MediaLAN Player for Android</string>
+    <string name="app_name_full">MLP for Android</string>
     <string name="revision">Revision</string>
     <string name="about">About</string>
-    <string name="about_vlc_text">MediaLAN Player for Android is a port of MLP – MediaLAN Player, the popular open source media player. The Android™ version can read all files and network streams.</string>
+    <string name="about_vlc_text">MLP for Android™ is a port of MLP media player, the popular open source media player. The Android™ version can read all files and network streams.</string>
     <string name="authors">Authors</string>
     <string name="about_copyright" translatable="false">Copyleft &#169; 1996&#8211;2026 by VideoLAN</string>
     <string name="about_license" translatable="false">GNU General Public License v2.0</string>
@@ -595,7 +595,7 @@
     <string name="clear_media_db">Clear media database</string>
     <string name="clear_media_database_summary">Clears the database to start over</string>
     <string name="clear_app_data">Clear app data</string>
-    <string name="clear_app_data_summary">Clears MediaLAN Player for Android data</string>
+    <string name="clear_app_data_summary">Clears MLP for Android data</string>
     <string name="clear_history">Clear history</string>
     <string name="clear_history_message">You will lose your history, your current playlists and your progresses</string>
     <string name="set_locale">Set locale</string>
@@ -687,7 +687,7 @@
     <string name="medialibrary_directories">Media library folders</string>
 
     <!--What's new-->
-    <string name="whats_new_title">What\'s new in MediaLAN Player for Android %s</string>
+    <string name="whats_new_title">What\'s new in MLP for Android %s</string>
     <string name="whats_new_37_equalizer_text">The equalizer has been reworked from scratch. It\'s easier to use, lets you disable the default presets and allows you to backup, restore and share your presets.</string>
     <string name="whats_new_37_import_export">We improved the backup and restore settings feature. It now lets you backup more settings, including the equalizer presets.</string>
     <string name="whats_new_37_android_auto">Due to some new store constraints, the Android Auto settings have all been moved to the mobile application. It becomes the new place to change your automotive experience.</string>
@@ -696,7 +696,7 @@
 <!--    update-->
     <string name="update_title">Update available</string>
     <string name="install_nightly_title">Install the nightly version</string>
-    <string name="update_text">A new nightly release of MediaLAN Player for Android is available!\n\nYou\'re seeing this because you are using a nightly build.</string>
+    <string name="update_text">A new nightly release of MLP for Android is available!\n\nYou\'re seeing this because you are using a nightly build.</string>
     <string name="install_text">Nightly versions are updated automatically everyday with the latest features and fixes.\n\nDownload now?</string>
 
     <string name="open_in_browser">Open in browser</string>
@@ -725,7 +725,7 @@
     <string name="whats_next">What\'s next?</string>
     <string name="widget_old_description_end">We detected that you already have widgets on your launcher. Unfortunately, they are not compatible with our new improved ones.\nDepending on your launcher, you may have to remove the old ones to replace them.</string>
     <string name="click_here">Click here to learn more.</string>
-    <string name="widget_default_text" translatable="false">MLP – MediaLAN Player</string>
+    <string name="widget_default_text" translatable="false">MLP media player</string>
     <string name="allow_storage_access_title">Allow MLP to access video and audio files</string>
     <string name="allow_storage_access_description">MLP needs you to grant this permission to access the media files on this device.</string>
     <string name="partial_content">MLP cannot access all of your files</string>
@@ -926,7 +926,7 @@
     <string name="popup_force_legacy_title">Use custom Picture-in-Picture popup</string>
     <string name="popup_force_legacy_summary">Use custom Picture-in-Picture resizable popup</string>
     <string name="restore_background_video_title">Restore video from background</string>
-    <string name="restore_background_video_summary">Restore video from background when reopening MediaLAN Player for Android</string>
+    <string name="restore_background_video_summary">Restore video from background when reopening MLP for Android</string>
     <string name="device_default">Device default</string>
     <string name="track_number">%d tracks</string>
     <string name="jump_to">Jump to</string>
@@ -1006,7 +1006,7 @@
     <string name="recently_played">Recently played</string>
     <string name="recently_added">Recently added</string>
     <string name="playback_multiple_errors">Multiple media cannot be played</string>
-    <string name="clear_media_db_message">You will lose your progresses, bookmarks and the playlists you created but you will keep your MediaLAN Player for Android settings</string>
+    <string name="clear_media_db_message">You will lose your progresses, bookmarks and the playlists you created but you will keep your MLP for Android settings</string>
     <string name="clear_app_data_message">You will lose your progresses, bookmarks, playlists and all MLP settings</string>
     <string name="clear">Clear</string>
     <string name="abrepeat_add_first_marker">Set start point</string>
@@ -1360,7 +1360,7 @@
     <string name="ra_browser_audio_unsupported_format">This audio format is not supported by your browser</string>
     <string name="ra_upload_subtitle">Upload subtitle</string>
 
-    <string name="ra_onboarding_welcome_desc">Welcome in MediaLAN Player for Android\'s remote access\nBy enabling it you will be able to control this device\'s playback and more</string>
+    <string name="ra_onboarding_welcome_desc">Welcome in MLP for Android\'s remote access\nBy enabling it you will be able to control this device\'s playback and more</string>
     <string name="ra_onboarding_how_title">Control your device</string>
     <string name="ra_onboarding_how_desc">Control your device playback, send or retrieve files and more</string>
     <string name="ra_onboarding_ssl_title">Data encryption</string>

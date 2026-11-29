@@ -6,16 +6,175 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-
     <com.google.android.material.navigationrail.NavigationRailView
             android:id="@+id/navigation_rail"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             app:labelVisibilityMode="labeled"
             app:elevation="4dp"
-            app:headerLayout="@layout/navigation_rail_fab"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:menu="@menu/bottom_navigation" />
+
+    <LinearLayout
+            android:id="@+id/mlp_expanded_sidebar"
+            android:layout_width="200dp"
+            android:layout_height="match_parent"
+            android:background="?attr/background_default"
+            android:elevation="4dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+            <LinearLayout
+                    android:id="@+id/mlp_exp_home"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+                <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_mlp_nav_home"
+                        app:tint="?attr/font_default" />
+                <TextView
+                        android:id="@+id/mlp_exp_home_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:singleLine="true"
+                        android:text="@string/home"
+                        android:textColor="?attr/font_default"
+                        android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/mlp_exp_video"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+                <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_mlp_nav_video"
+                        app:tint="?attr/font_default" />
+                <TextView
+                        android:id="@+id/mlp_exp_video_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:singleLine="true"
+                        android:text="@string/video"
+                        android:textColor="?attr/font_default"
+                        android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/mlp_exp_audio"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+                <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_mlp_nav_audio"
+                        app:tint="?attr/font_default" />
+                <TextView
+                        android:id="@+id/mlp_exp_audio_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:singleLine="true"
+                        android:text="@string/audio"
+                        android:textColor="?attr/font_default"
+                        android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/mlp_exp_playlists"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+                <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_mlp_nav_playlists"
+                        app:tint="?attr/font_default" />
+                <TextView
+                        android:id="@+id/mlp_exp_playlists_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:singleLine="true"
+                        android:text="@string/playlists"
+                        android:textColor="?attr/font_default"
+                        android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                    android:id="@+id/mlp_exp_more"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+                <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_mlp_nav_more"
+                        app:tint="?attr/font_default" />
+                <TextView
+                        android:id="@+id/mlp_exp_more_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:singleLine="true"
+                        android:text="@string/more"
+                        android:textColor="?attr/font_default"
+                        android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="?attr/card_border" />
+    </LinearLayout>
 
     <include
             layout="@layout/toolbar"
@@ -49,13 +208,15 @@
             android:id="@+id/fab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
             android:layout_marginBottom="@dimen/default_margin"
             app:useCompatPadding="true"
             app:layout_dodgeInsetEdges="bottom"
             app:srcCompat="@drawable/ic_fab_add"
             android:tint="@color/grey50"
             android:visibility="invisible"
-            app:borderWidth="0dp"
+            app:borderWidth="1dp"
+            app:elevation="6dp"
             app:layout_anchor="@+id/navigation"
             app:layout_anchorGravity="top|end"
             android:layout_gravity="top|end"
@@ -77,13 +238,9 @@
             app:layout_insetEdge="bottom"
             app:menu="@menu/bottom_navigation" />
 
-
     <androidx.appcompat.widget.ViewStubCompat
             android:id="@+id/audio_player_tips"
             android:layout="@layout/audio_player_tips"
             android:layout_height="match_parent"
             android:layout_width="match_parent" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-
-

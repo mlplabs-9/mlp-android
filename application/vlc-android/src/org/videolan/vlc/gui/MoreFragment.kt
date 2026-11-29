@@ -161,6 +161,11 @@ class MoreFragment : BaseFragment(), IRefreshable, IHistory, IDialogManager,
             requireActivity().startActivityForResult(i, SecondaryActivity.ACTIVITY_RESULT_SECONDARY)
         }
 
+        view.findViewById<View>(R.id.browseButton)?.setOnClickListener {
+            val i = Intent(requireActivity(), SecondaryActivity::class.java)
+            i.putExtra("fragment", SecondaryActivity.BROWSE)
+            requireActivity().startActivityForResult(i, SecondaryActivity.ACTIVITY_RESULT_SECONDARY)
+        }
         settingsButton.setOnClickListener {
             requireActivity().startActivityForResult(Intent(requireActivity(), PreferencesActivity::class.java), ACTIVITY_RESULT_PREFERENCES)
         }

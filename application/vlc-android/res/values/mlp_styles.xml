@@ -30,11 +30,11 @@
     <!-- FAB Shape Overlays (12dp Rounded Square vs 0dp Sharp Square) -->
     <style name="ShapeAppearance.MLP.FAB.Modern" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">12dp</item>
+        <item name="cornerSize">50%</item>
     </style>
     <style name="ShapeAppearance.MLP.FAB.Classic" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">0dp</item>
+        <item name="cornerSize">50%</item>
     </style>
 
     <!-- BottomSheet Shape Overlays -->
@@ -74,9 +74,13 @@
 
     <style name="Widget.MLP.FAB.Modern" parent="Widget.MaterialComponents.FloatingActionButton">
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MLP.FAB.Modern</item>
+        <item name="borderWidth">1dp</item>
+        <item name="elevation">6dp</item>
     </style>
     <style name="Widget.MLP.FAB.Classic" parent="Widget.MaterialComponents.FloatingActionButton">
         <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MLP.FAB.Classic</item>
+        <item name="borderWidth">1dp</item>
+        <item name="elevation">6dp</item>
     </style>
 
     <style name="Widget.MLP.CardView.Modern" parent="Widget.MaterialComponents.CardView">

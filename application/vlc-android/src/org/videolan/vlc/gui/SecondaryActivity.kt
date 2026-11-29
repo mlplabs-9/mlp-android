@@ -58,6 +58,7 @@ import org.videolan.vlc.R
 import org.videolan.vlc.gui.audio.AudioAlbumsSongsFragment
 import org.videolan.vlc.gui.audio.AudioBrowserFragment
 import org.videolan.vlc.gui.browser.FileBrowserFragment
+import org.videolan.vlc.gui.browser.MainBrowserFragment
 import org.videolan.vlc.gui.browser.KEY_JUMP_TO
 import org.videolan.vlc.gui.browser.KEY_MEDIA
 import org.videolan.vlc.gui.browser.MLStorageBrowserFragment
@@ -206,6 +207,7 @@ class SecondaryActivity : ContentActivity(), IDialogManager {
             }
             ABOUT -> fragment = AboutFragment()
             STREAMS -> fragment = MRLPanelFragment()
+            BROWSE -> fragment = MainBrowserFragment()
             HISTORY -> fragment = HistoryFragment()
             VIDEO_GROUP_LIST -> {
                 fragment = VideoGridFragment().apply {
@@ -240,6 +242,7 @@ class SecondaryActivity : ContentActivity(), IDialogManager {
         const val ALBUMS_SONGS = "albumsSongs"
         const val ABOUT = "about"
         const val STREAMS = "streams"
+        const val BROWSE = "browse"
         const val HISTORY = "history"
         const val VIDEO_GROUP_LIST = "videoGroupList"
         const val STORAGE_BROWSER = "storage_browser"

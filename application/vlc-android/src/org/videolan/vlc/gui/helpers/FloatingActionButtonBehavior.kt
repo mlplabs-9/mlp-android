@@ -75,16 +75,29 @@ class FloatingActionButtonBehavior(context: Context, attrs: AttributeSet?) : Flo
     }
 
     override fun onDependentViewChanged(parent: CoordinatorLayout, child: FloatingActionButton, dependency: View): Boolean {
-        if (dependency.id == R.id.audio_player_container && playerBehavior?.state != BottomSheetBehavior.STATE_HIDDEN) {
+        if (dependency.id == R.id.audio_player_container) {
             val params = (child.layoutParams as CoordinatorLayout.LayoutParams)
-
-            if (params.anchorId != dependency.id) {
-                params.anchorId = dependency.id
-                params.anchorGravity = Gravity.TOP or Gravity.END
-                params.gravity = Gravity.TOP or Gravity.END
+            if (playerBehavior?.state != BottomSheetBehavior.STATE_HIDDEN) {
+                if (params.anchorId != dependency.id) {
+                    params.anchorId = dependency.id
+                    params.anchorGravity = Gravity.TOP or Gravity.END
+                    params.gravity = Gravity.TOP or Gravity.END
+                    child.layoutParams = params
+                }
+                return true
+            } else if (params.anchorId == dependency.id) {
+                val nav = parent.findViewById<View?>(R.id.navigation)
+                if (nav != null && nav.visibility == View.VISIBLE) {
+                    params.anchorId = R.id.navigation
+                    params.anchorGravity = Gravity.TOP or Gravity.END
+                    params.gravity = Gravity.TOP or Gravity.END
+                } else {
+                    params.anchorId = View.NO_ID
+                    params.gravity = Gravity.BOTTOM or Gravity.END
+                }
                 child.layoutParams = params
+                return true
             }
-            return true
         }
         return super.onDependentViewChanged(parent, child, dependency)
     }

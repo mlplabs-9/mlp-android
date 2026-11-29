@@ -244,7 +244,7 @@
     <string name="hold_to_stop">रोकने के लिए पकड़ें रखें</string>
 
     <!-- About -->
-    <string name="app_name_full">ऐंडरॉयड के लिए MediaLAN Player</string>
+    <string name="app_name_full">ऐंडरॉयड के लिए MLP</string>
     <string name="revision">संशोधन</string>
     <string name="about">परिचय</string>
     <string name="authors">निर्मातागण</string>
@@ -709,4 +709,5 @@
     <string name="subtitle_size">लिखितसंवाद अक्षराकार</string>
 
     <string name="queue_format">पंक्ति का प्रारूप</string>
-    </resources>
+        <string name="home">होम</string>
+</resources>

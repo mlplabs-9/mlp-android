@@ -91,10 +91,10 @@ abstract class BaseFragment : Fragment(), ActionMode.Callback {
     private fun updateFabPlayView() {
         val visibility = fabPlay?.visibility
         val fab = requireActivity().findViewById<FloatingActionButton>(R.id.fab)
-        val fabLarge = requireActivity().findViewById<FloatingActionButton>(R.id.fab_large)
+        val fabLarge = requireActivity().findViewById<FloatingActionButton?>(R.id.fab_large)
         fab.setGone()
-        fabLarge.setGone()
-        fabPlay = if (requireActivity().isTablet() && requireActivity() is MainActivity) fabLarge else fab
+        fabLarge?.setGone()
+        fabPlay = fab
         visibility?.let { fabPlay?.visibility = it }
     }
 

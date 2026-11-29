@@ -58,13 +58,22 @@ import org.videolan.vlc.gui.browser.BaseBrowserFragment
 import org.videolan.vlc.gui.browser.MainBrowserFragment
 import org.videolan.vlc.gui.helpers.UiTools.isTablet
 import org.videolan.vlc.gui.video.VideoBrowserFragment
+import android.graphics.Typeface
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.coordinatorlayout.widget.CoordinatorLayout
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import org.videolan.vlc.gui.HomeFragment
 import org.videolan.vlc.util.getScreenWidth
 
 private const val TAG = "Navigator"
 
 class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObserver, INavigator {
 
-    private val defaultFragmentId = R.id.nav_video
+    private val defaultFragmentId = R.id.nav_home
+    private var isSidebarExpanded = false
     override var currentFragmentId: Int = 0
     private var currentFragment: Fragment? = null
     private lateinit var activity: MainActivity
@@ -85,10 +94,31 @@ class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObse
         lifecycle.addObserver(this@Navigator)
         navigationView = listOf(findViewById(R.id.navigation), findViewById(R.id.navigation_rail))
         appbarLayout = findViewById(R.id.appbar)
+        findViewById<View?>(R.id.mlp_sidebar_toggle)?.setOnClickListener {
+            isSidebarExpanded = !isSidebarExpanded
+            updateSidebarMode()
+        }
+        val expMap = mapOf(
+            R.id.mlp_exp_home to R.id.nav_home,
+            R.id.mlp_exp_video to R.id.nav_video,
+            R.id.mlp_exp_audio to R.id.nav_audio,
+            R.id.mlp_exp_playlists to R.id.nav_playlists,
+            R.id.mlp_exp_more to R.id.nav_more
+        )
+        expMap.forEach { (viewId, navId) ->
+            findViewById<View?>(viewId)?.setOnClickListener {
+                if (currentFragmentId != navId) {
+                    activity.slideDownAudioPlayer()
+                    showFragment(navId)
+                }
+            }
+        }
     }
 
     override fun onStart(owner: LifecycleOwner) {
-        if (currentFragment === null && !currentIdIsExtension()) showFragment(if (currentFragmentId != 0) currentFragmentId else settings.getInt(KEY_FRAGMENT_ID, defaultFragmentId))
+        if (currentFragment === null && !currentIdIsExtension()) showFragment(if (currentFragmentId != 0) currentFragmentId else defaultFragmentId)
+        updateSidebarMode()
+        updateFabAnchor()
         navigationView.forEach { it.setOnItemSelectedListener(this) }
     }
 
@@ -98,13 +128,15 @@ class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObse
 
     private fun getNewFragment(id: Int): Fragment {
         return when (id) {
+            R.id.nav_home -> HomeFragment()
+            R.id.nav_video -> VideoBrowserFragment()
             R.id.nav_audio -> AudioBrowserFragment()
             R.id.nav_directories -> MainBrowserFragment().apply {
                 arguments = bundleOf(EXTRA_FOR_ESPRESSO to forExpresso)
             }
             R.id.nav_playlists -> PlaylistFragment()
             R.id.nav_more -> MoreFragment()
-            else -> VideoBrowserFragment()
+            else -> HomeFragment()
         }
     }
 
@@ -141,6 +173,8 @@ class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObse
                 else -> if (!activity.isTablet()) it.setGone() else it.setVisible()
             }
         }
+        updateSidebarMode()
+        updateFabAnchor()
     }
 
     override fun getFragmentWidth(activity: Activity): Int {
@@ -149,6 +183,8 @@ class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObse
     }
 
     private fun getTag(id: Int) = when (id) {
+        R.id.nav_home -> "home"
+        R.id.nav_video -> ID_VIDEO
         R.id.nav_audio -> ID_AUDIO
         R.id.nav_directories -> ID_DIRECTORIES
         else -> ID_VIDEO
@@ -192,6 +228,71 @@ class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObse
                 settings.edit { putInt(KEY_FRAGMENT_ID, id) }
             }
         }
+        updateExpandedSelection(id)
+    }
+    private fun updateSidebarMode() {
+        val toggleBtn = activity.findViewById<View?>(R.id.mlp_sidebar_toggle)
+        val rail = activity.findViewById<View?>(R.id.navigation_rail)
+        val expanded = activity.findViewById<View?>(R.id.mlp_expanded_sidebar)
+        val placeholder = activity.findViewById<View?>(R.id.fragment_placeholder)
+        val density = activity.resources.displayMetrics.density
+        if (activity.isTablet()) {
+            toggleBtn?.visibility = View.VISIBLE
+            if (isSidebarExpanded) {
+                rail?.visibility = View.GONE
+                expanded?.visibility = View.VISIBLE
+                (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginStart = (200 * density).toInt()
+            } else {
+                rail?.visibility = View.VISIBLE
+                expanded?.visibility = View.GONE
+                (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginStart = activity.resources.getDimensionPixelSize(R.dimen.navigation_margin)
+            }
+        } else {
+            isSidebarExpanded = false
+            toggleBtn?.visibility = View.GONE
+            rail?.visibility = View.GONE
+            expanded?.visibility = View.GONE
+            (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginStart = 0
+        }
+        placeholder?.requestLayout()
+        updateExpandedSelection(currentFragmentId)
+    }
+
+    private fun updateExpandedSelection(activeId: Int) {
+        val rows = listOf(
+            Triple(R.id.mlp_exp_home, R.id.mlp_exp_home_text, R.id.nav_home),
+            Triple(R.id.mlp_exp_video, R.id.mlp_exp_video_text, R.id.nav_video),
+            Triple(R.id.mlp_exp_audio, R.id.mlp_exp_audio_text, R.id.nav_audio),
+            Triple(R.id.mlp_exp_playlists, R.id.mlp_exp_playlists_text, R.id.nav_playlists),
+            Triple(R.id.mlp_exp_more, R.id.mlp_exp_more_text, R.id.nav_more)
+        )
+        rows.forEach { (rowId, textId, navId) ->
+            val row = activity.findViewById<View?>(rowId)
+            val tv = activity.findViewById<TextView?>(textId)
+            val isSel = activeId == navId
+            row?.alpha = if (isSel) 1.0f else 0.65f
+            tv?.setTypeface(null, if (isSel) Typeface.BOLD else Typeface.NORMAL)
+        }
+    }
+
+    private fun updateFabAnchor() {
+        val fab = activity.findViewById<FloatingActionButton?>(R.id.fab) ?: return
+        val lp = fab.layoutParams as? CoordinatorLayout.LayoutParams ?: return
+        if (lp.anchorId == R.id.audio_player_container) return
+        val density = activity.resources.displayMetrics.density
+        if (activity.isTablet()) {
+            lp.anchorId = View.NO_ID
+            lp.gravity = Gravity.BOTTOM or Gravity.END
+            lp.bottomMargin = (16 * density).toInt()
+            lp.marginEnd = (16 * density).toInt()
+        } else {
+            lp.anchorId = R.id.navigation
+            lp.anchorGravity = Gravity.TOP or Gravity.END
+            lp.gravity = Gravity.TOP or Gravity.END
+            lp.bottomMargin = activity.resources.getDimensionPixelSize(R.dimen.default_margin)
+            lp.marginEnd = (16 * density).toInt()
+        }
+        fab.layoutParams = lp
     }
 
 }

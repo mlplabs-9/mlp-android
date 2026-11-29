@@ -183,7 +183,14 @@ class VideoListAdapter(private var isSeenMediaMarkerVisible: Boolean, private va
                 holder.binding.setVariable(BR.progress, progress)
                 holder.binding.setVariable(BR.seen, seen)
                 holder.binding.setVariable(BR.isFavorite, item.isFavorite)
-                if (!isListMode) holder.binding.setVariable(BR.resolution, resolution)
+                if (!isListMode) {
+                    val resBadge = when {
+                        item.width > 0 && item.height > 0 && resolution != null -> "${item.width}×${item.height} · $resolution"
+                        item.width > 0 && item.height > 0 -> "${item.width}×${item.height}"
+                        else -> resolution
+                    }
+                    holder.binding.setVariable(BR.resolution, resBadge)
+                }
             }
         }
         holder.binding.setVariable(BR.inSelection, multiSelectHelper.inActionMode)
