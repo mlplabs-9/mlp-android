@@ -354,7 +354,7 @@ open class AudioBrowserAdapter @JvmOverloads constructor(
                     true
                 }
             binding.imageWidth = cardSize
-            binding.container.layoutParams.width = cardSize
+            binding.container.layoutParams.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 
         }
 

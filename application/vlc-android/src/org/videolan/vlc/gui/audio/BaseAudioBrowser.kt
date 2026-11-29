@@ -175,7 +175,19 @@ abstract class BaseAudioBrowser<T : MedialibraryViewModel> : MediaBrowserFragmen
         override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {}
     }
 
+    private fun computeAudioColumns(v: View): Int {
+        val w = if (v.width > 0) v.width else resources.displayMetrics.widthPixels
+        val availDp = w / resources.displayMetrics.density
+        val videoCols = when {
+            availDp >= 1050f -> 4
+            availDp >= 680f -> 3
+            else -> 2
+        }
+        return videoCols * 2
+    }
+
     fun displayListInGrid(list: RecyclerView, adapter: AudioBrowserAdapter, provider: MedialibraryProvider<MediaLibraryItem>, spacing: Int) {
+        nbColumns = computeAudioColumns(list)
         val gridLayoutManager = object: GridLayoutManager(requireActivity(), nbColumns) {
             override fun onLayoutCompleted(state: RecyclerView.State?) {
                 super.onLayoutCompleted(state)
@@ -188,30 +200,41 @@ abstract class BaseAudioBrowser<T : MedialibraryViewModel> : MediaBrowserFragmen
             override fun getSpanSize(position: Int): Int {
                 if (position == adapter.itemCount - 1) return 1
                 if (Settings.showHeaders && provider.isFirstInSection(position + 1)) {
-
-                    //calculate how many cell it must take
                     val firstSection = provider.getPositionForSection(position)
                     val nbItems = position - firstSection
-                    if (BuildConfig.DEBUG)
-                        Log.d("SongsBrowserFragment", "Position: " + position + " nb items: " + nbItems + " span: " + nbItems % nbColumns)
-
                     return nbColumns - nbItems % nbColumns
                 }
-
                 return 1
             }
         }
         list.layoutManager = gridLayoutManager
-        list.addItemDecoration(
-            RecyclerSectionItemGridDecoration(
-                resources.getDimensionPixelSize(R.dimen.recycler_section_header_height),
-                spacing,
-                16.dp,
-                true,
-                nbColumns,
-                provider
-            )
+        val deco = RecyclerSectionItemGridDecoration(
+            resources.getDimensionPixelSize(R.dimen.recycler_section_header_height),
+            spacing,
+            16.dp,
+            true,
+            nbColumns,
+            provider
         )
+        list.addItemDecoration(deco)
+        (list.getTag(R.id.mlp_resize_listener) as? View.OnLayoutChangeListener)?.let { list.removeOnLayoutChangeListener(it) }
+        val resizeListener = View.OnLayoutChangeListener { v, l, _, r, _, ol, _, or, _ ->
+            val newW = r - l
+            if (newW > 0 && newW != or - ol) {
+                val cols = computeAudioColumns(v)
+                if (gridLayoutManager.spanCount != cols) {
+                    nbColumns = cols
+                    gridLayoutManager.spanCount = cols
+                    deco.nbColumns = cols
+                }
+                v.post {
+                    list.invalidateItemDecorations()
+                    list.requestLayout()
+                }
+            }
+        }
+        list.setTag(R.id.mlp_resize_listener, resizeListener)
+        list.addOnLayoutChangeListener(resizeListener)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -257,6 +280,8 @@ abstract class BaseAudioBrowser<T : MedialibraryViewModel> : MediaBrowserFragmen
                 displayListInGrid(list, adapter, provider, spacing)
             }
             else -> {
+                (list.getTag(R.id.mlp_resize_listener) as? View.OnLayoutChangeListener)?.let { list.removeOnLayoutChangeListener(it) }
+                list.setTag(R.id.mlp_resize_listener, null)
                 adapter.cardSize = -1
                 list.addItemDecoration(
                     RecyclerSectionItemDecoration(

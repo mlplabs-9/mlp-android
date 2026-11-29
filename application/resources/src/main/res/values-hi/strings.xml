@@ -710,4 +710,5 @@
 
     <string name="queue_format">पंक्ति का प्रारूप</string>
         <string name="home">होम</string>
+    <string name="mlp_tab_all">सभी</string>
 </resources>

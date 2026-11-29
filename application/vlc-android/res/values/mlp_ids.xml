@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="nav_directories" type="id" />
+    <item name="mlp_resize_listener" type="id" />
 </resources>

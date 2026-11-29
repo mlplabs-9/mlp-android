@@ -236,25 +236,33 @@ class Navigator : NavigationBarView.OnItemSelectedListener, DefaultLifecycleObse
         val expanded = activity.findViewById<View?>(R.id.mlp_expanded_sidebar)
         val placeholder = activity.findViewById<View?>(R.id.fragment_placeholder)
         val density = activity.resources.displayMetrics.density
-        if (activity.isTablet()) {
+        val targetMargin = if (activity.isTablet()) {
             toggleBtn?.visibility = View.VISIBLE
             if (isSidebarExpanded) {
                 rail?.visibility = View.GONE
                 expanded?.visibility = View.VISIBLE
-                (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginStart = (200 * density).toInt()
+                (200 * density).toInt()
             } else {
                 rail?.visibility = View.VISIBLE
                 expanded?.visibility = View.GONE
-                (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginStart = activity.resources.getDimensionPixelSize(R.dimen.navigation_margin)
+                activity.resources.getDimensionPixelSize(R.dimen.navigation_margin)
             }
         } else {
             isSidebarExpanded = false
             toggleBtn?.visibility = View.GONE
             rail?.visibility = View.GONE
             expanded?.visibility = View.GONE
-            (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.marginStart = 0
+            0
+        }
+        (placeholder?.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
+            if (lp.marginStart != targetMargin || lp.leftMargin != targetMargin) {
+                lp.marginStart = targetMargin
+                lp.leftMargin = targetMargin
+                placeholder.layoutParams = lp
+            }
         }
         placeholder?.requestLayout()
+        activity.findViewById<View?>(R.id.appbar)?.elevation = (8 * density)
         updateExpandedSelection(currentFragmentId)
     }
 

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingStart="8dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="6dp">
+
+    <com.google.android.material.card.MaterialCardView
+            android:id="@+id/home_vlist_card"
+            style="@style/VLCCardView"
+            android:layout_width="96dp"
+            android:layout_height="48dp"
+            android:clickable="false"
+            android:focusable="false"
+            app:cardBackgroundColor="@color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+            <ImageView
+                    android:id="@+id/home_vlist_thumb"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/black"
+                    android:scaleType="fitCenter" />
+
+            <ImageView
+                    android:id="@+id/home_vlist_sd"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="2dp"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_emoji_sd" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+            android:id="@+id/home_vlist_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?attr/font_default"
+            android:textSize="15sp"
+            app:layout_constraintBottom_toTopOf="@+id/home_vlist_meta"
+            app:layout_constraintEnd_toStartOf="@+id/home_vlist_more"
+            app:layout_constraintStart_toEndOf="@+id/home_vlist_card"
+            app:layout_constraintTop_toTopOf="@+id/home_vlist_card"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+            android:id="@+id/home_vlist_meta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@+id/home_vlist_card"
+            app:layout_constraintEnd_toStartOf="@+id/home_vlist_more"
+            app:layout_constraintStart_toEndOf="@+id/home_vlist_card"
+            app:layout_constraintTop_toBottomOf="@+id/home_vlist_title" />
+
+    <ImageButton
+            android:id="@+id/home_vlist_more"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/more_actions"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_more_w"
+            app:tint="?attr/font_default" />
+</androidx.constraintlayout.widget.ConstraintLayout>
