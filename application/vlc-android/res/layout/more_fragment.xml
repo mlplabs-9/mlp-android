@@ -34,7 +34,6 @@
             android:layout_height="match_parent">
 
         <org.videolan.vlc.gui.view.AutofitButton
-        <org.videolan.vlc.gui.view.AutofitButton
                 android:id="@+id/browseButton"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
                 android:layout_width="0dp"
@@ -52,6 +51,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintWidth_max="416dp" />
 
+        <org.videolan.vlc.gui.view.AutofitButton
                 android:id="@+id/settingsButton"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
                 android:layout_width="0dp"
