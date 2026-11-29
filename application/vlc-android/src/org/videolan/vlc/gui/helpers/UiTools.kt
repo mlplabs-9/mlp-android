@@ -1122,6 +1122,12 @@ fun BaseActivity.applyTheme() {
             WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = false
         }
     }
+    if (string != "1" && string != "2") {
+        val isNight = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        window.setBackgroundDrawable(ContextCompat.getColor(this, if (isNight) R.color.mini_player_dark else R.color.white).toDrawable())
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !isNight
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !isNight
+    }
     AppCompatDelegate.setDefaultNightMode(Integer.valueOf(string!!))
     val mlpUiStyle = settings.getString("mlp_ui_style", "modern")
     theme.applyStyle(if (mlpUiStyle == "classic") R.style.ThemeOverlay_MLP_Classic else R.style.ThemeOverlay_MLP_Modern, true)

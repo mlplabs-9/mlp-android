@@ -52,6 +52,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private var startColor: Int = 0
     private var mlpAppliedUiStyle: String? = null
+    private var mlpAppliedTheme: String? = null
     lateinit var settings: SharedPreferences
     private var lastDisplayedOTPCode = ""
     var windowLayoutInfo: WindowLayoutInfo? = null
@@ -103,6 +104,7 @@ abstract class BaseActivity : AppCompatActivity() {
         /* Theme must be applied before super.onCreate */
         applyTheme()
         mlpAppliedUiStyle = settings.getString("mlp_ui_style", "modern")
+        mlpAppliedTheme = settings.getString("app_theme", "1")
         super.onCreate(savedInstanceState)
         if (UiTools.currentNightMode != resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
             UiTools.invalidateBitmaps()
@@ -148,8 +150,10 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         val currentMlpUiStyle = settings.getString("mlp_ui_style", "modern")
-        if (mlpAppliedUiStyle != null && mlpAppliedUiStyle != currentMlpUiStyle) {
+        val currentMlpTheme = settings.getString("app_theme", "1")
+        if ((mlpAppliedUiStyle != null && mlpAppliedUiStyle != currentMlpUiStyle) || (mlpAppliedTheme != null && mlpAppliedTheme != currentMlpTheme)) {
             mlpAppliedUiStyle = currentMlpUiStyle
+            mlpAppliedTheme = currentMlpTheme
             recreate()
             return
         }

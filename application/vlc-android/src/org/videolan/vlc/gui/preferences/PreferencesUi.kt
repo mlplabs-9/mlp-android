@@ -164,7 +164,10 @@ class PreferencesUi : BasePreferenceFragment(), SharedPreferences.OnSharedPrefer
                 UiTools.restartDialog(requireActivity())
             }
             KEY_APP_THEME -> {
-                UiTools.restartDialog(requireActivity())
+                val mode = sharedPreferences.getString(KEY_APP_THEME, "1")?.toIntOrNull() ?: AppCompatDelegate.MODE_NIGHT_NO
+                AppCompatDelegate.setDefaultNightMode(mode)
+                UiTools.invalidateBitmaps()
+                activity?.recreate()
             }
             "mlp_ui_style" -> {
                 activity?.recreate()
