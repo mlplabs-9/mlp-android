@@ -118,8 +118,8 @@
                 <!-- Image loading is handled by org.videolan.vlc.gui.helpers.ImageLoader.loadImage() -->
                 <ImageView
                         android:id="@+id/ml_item_thumbnail"
-                        android:layout_width="80dp"
-                        android:layout_height="50dp"
+                        android:layout_width="96dp"
+                        android:layout_height="48dp"
                         android:scaleType="centerCrop"
                         android:src="@{cover}"
                         tools:src="@tools:sample/backgrounds/scenic"

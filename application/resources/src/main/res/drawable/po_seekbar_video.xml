@@ -4,7 +4,7 @@
         android:id="@android:id/background"
         android:gravity="center_vertical|fill_horizontal">
         <shape android:shape="rectangle">
-            <size android:height="4dp" />
+            <size android:height="3dp" />
             <solid android:color="@color/white_transparent_30" />
         </shape>
     </item>
@@ -13,7 +13,7 @@
         android:gravity="center_vertical|fill_horizontal">
         <clip>
             <shape android:shape="rectangle">
-                <size android:height="4dp" />
+                <size android:height="3dp" />
                 <solid android:color="@color/white_transparent_60" />
             </shape>
         </clip>
@@ -23,7 +23,7 @@
         android:gravity="center_vertical|fill_horizontal">
         <clip>
             <shape android:shape="rectangle">
-                <size android:height="4dp" />
+                <size android:height="3dp" />
                 <solid android:color="@color/white" />
             </shape>
         </clip>
