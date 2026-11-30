@@ -109,6 +109,8 @@
                         app:layout_constraintDimensionRatio="1"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
+                        app:imageWidth="@{360}"
+                        app:card="@{true}"
                         app:media="@{media}" />
 
                 <View

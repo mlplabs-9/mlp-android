@@ -36,6 +36,9 @@
 
             <ImageView
                     android:id="@+id/home_vlist_sd"
+                    android:background="@drawable/rounded_corners_black_more_transparent"
+                    android:padding="2dp"
+                    app:tint="@color/white"
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:layout_gravity="bottom|start"

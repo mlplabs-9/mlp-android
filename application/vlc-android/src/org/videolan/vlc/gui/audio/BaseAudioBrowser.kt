@@ -176,18 +176,16 @@ abstract class BaseAudioBrowser<T : MedialibraryViewModel> : MediaBrowserFragmen
     }
 
     private fun computeAudioColumns(v: View): Int {
-        val w = if (v.width > 0) v.width else resources.displayMetrics.widthPixels
-        val availDp = w / resources.displayMetrics.density
-        val videoCols = when {
-            availDp >= 1050f -> 4
-            availDp >= 680f -> 3
-            else -> 2
-        }
+        val w = if (v.width > 0) v.width else ((requireActivity() as? INavigator)?.getFragmentWidth(requireActivity()) ?: requireActivity().getScreenWidth())
+        val thumbW = resources.getDimensionPixelSize(R.dimen.grid_card_thumb_width).coerceAtLeast(1)
+        val videoCols = (w / thumbW).coerceIn(2, 3)
         return videoCols * 2
     }
 
     fun displayListInGrid(list: RecyclerView, adapter: AudioBrowserAdapter, provider: MedialibraryProvider<MediaLibraryItem>, spacing: Int) {
         nbColumns = computeAudioColumns(list)
+        val initW = if (list.width > 0) list.width else ((requireActivity() as? INavigator)?.getFragmentWidth(requireActivity()) ?: requireActivity().getScreenWidth())
+        adapter.cardSize = RecyclerSectionItemGridDecoration.getItemSize(initW, nbColumns, spacing, 16.dp)
         val gridLayoutManager = object: GridLayoutManager(requireActivity(), nbColumns) {
             override fun onLayoutCompleted(state: RecyclerView.State?) {
                 super.onLayoutCompleted(state)
@@ -222,21 +220,30 @@ abstract class BaseAudioBrowser<T : MedialibraryViewModel> : MediaBrowserFragmen
             val newW = r - l
             if (newW > 0 && newW != or - ol) {
                 val cols = computeAudioColumns(v)
-                if (gridLayoutManager.spanCount != cols) {
+                val newSize = RecyclerSectionItemGridDecoration.getItemSize(newW, cols, spacing, 16.dp)
+                val changed = gridLayoutManager.spanCount != cols || adapter.cardSize != newSize
+                if (changed) {
                     nbColumns = cols
                     gridLayoutManager.spanCount = cols
                     deco.nbColumns = cols
-                }
-                v.post {
-                    list.invalidateItemDecorations()
-                    list.requestLayout()
+                    adapter.cardSize = newSize
+                    v.post {
+                        for (i in 0 until list.childCount) {
+                            val child = list.getChildAt(i)
+                            if (child.layoutParams != null && child.layoutParams.width != newSize) {
+                                child.layoutParams.width = newSize
+                            }
+                        }
+                        list.recycledViewPool.clear()
+                        list.invalidateItemDecorations()
+                        adapter.notifyDataSetChanged()
+                    }
                 }
             }
         }
         list.setTag(R.id.mlp_resize_listener, resizeListener)
         list.addOnLayoutChangeListener(resizeListener)
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         nbColumns = resources.getInteger(R.integer.mobile_card_columns)

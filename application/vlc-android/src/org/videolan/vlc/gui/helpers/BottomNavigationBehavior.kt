@@ -71,7 +71,7 @@ class BottomNavigationBehavior<V : View>(context: Context, attrs: AttributeSet) 
 
     override fun onLayoutChild(parent: CoordinatorLayout, child: V, layoutDirection: Int): Boolean {
         if (forceTranslation != -1F && child.translationY != forceTranslation) {
-            child.translationY = forceTranslation
+            child.translationY = forceTranslation.coerceAtLeast(0F)
             forceTranslation = -1F
         }
         val paramsCompat = child.layoutParams as ViewGroup.MarginLayoutParams
@@ -137,7 +137,7 @@ class BottomNavigationBehavior<V : View>(context: Context, attrs: AttributeSet) 
 
     fun translate(child: V, fl: Float) {
         if (currentState == STATE_SCROLLED_DOWN) return
-        child.translationY = fl
+        child.translationY = fl.coerceAtLeast(0F)
         updatePlayer(child)
     }
 

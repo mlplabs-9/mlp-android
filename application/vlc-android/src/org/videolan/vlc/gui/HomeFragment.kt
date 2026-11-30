@@ -11,7 +11,11 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ActionMode
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -25,40 +29,65 @@ import org.videolan.medialibrary.interfaces.media.MediaWrapper
 import org.videolan.resources.PLAYLIST_TYPE_ALL
 import org.videolan.tools.KEY_MEDIA_LAST_PLAYLIST
 import org.videolan.tools.Settings
+import org.videolan.tools.putSingle
+import org.videolan.tools.retrieveParent
 import org.videolan.vlc.R
 import org.videolan.vlc.gui.audio.AudioBrowserFragment
+import org.videolan.vlc.gui.dialogs.CURRENT_SORT
 import org.videolan.vlc.gui.dialogs.CtxActionReceiver
+import org.videolan.vlc.gui.dialogs.DEFAULT_ACTIONS
+import org.videolan.vlc.gui.dialogs.DISPLAY_IN_CARDS
+import org.videolan.vlc.gui.dialogs.DisplaySettingsDialog
+import org.videolan.vlc.gui.dialogs.ONLY_FAVS
 import org.videolan.vlc.gui.dialogs.SavePlaylistDialog
 import org.videolan.vlc.gui.dialogs.showContext
 import org.videolan.vlc.gui.helpers.AudioUtil.setRingtone
+import org.videolan.vlc.gui.helpers.DefaultPlaybackAction
+import org.videolan.vlc.gui.helpers.DefaultPlaybackActionMediaType
+import org.videolan.vlc.gui.helpers.UiTools.addToGroup
 import org.videolan.vlc.gui.helpers.UiTools.addToPlaylist
+import org.videolan.vlc.gui.helpers.UiTools.createShortcut
 import org.videolan.vlc.gui.helpers.loadImage
 import org.videolan.vlc.interfaces.Filterable
 import org.videolan.vlc.media.MediaUtils
-import org.videolan.vlc.util.isOTG
-import org.videolan.vlc.util.isSD
 import org.videolan.vlc.util.ContextOption
+import org.videolan.vlc.util.ContextOption.CTX_ADD_GROUP
+import org.videolan.vlc.util.ContextOption.CTX_ADD_SHORTCUT
 import org.videolan.vlc.util.ContextOption.CTX_ADD_TO_PLAYLIST
 import org.videolan.vlc.util.ContextOption.CTX_APPEND
 import org.videolan.vlc.util.ContextOption.CTX_DELETE
 import org.videolan.vlc.util.ContextOption.CTX_DOWNLOAD_SUBTITLES
 import org.videolan.vlc.util.ContextOption.CTX_FAV_ADD
 import org.videolan.vlc.util.ContextOption.CTX_FAV_REMOVE
+import org.videolan.vlc.util.ContextOption.CTX_GO_TO_ALBUM
+import org.videolan.vlc.util.ContextOption.CTX_GO_TO_ARTIST
+import org.videolan.vlc.util.ContextOption.CTX_GO_TO_FOLDER
 import org.videolan.vlc.util.ContextOption.CTX_INFORMATION
+import org.videolan.vlc.util.ContextOption.CTX_MARK_AS_PLAYED
+import org.videolan.vlc.util.ContextOption.CTX_MARK_AS_UNPLAYED
 import org.videolan.vlc.util.ContextOption.CTX_PLAY
+import org.videolan.vlc.util.ContextOption.CTX_PLAY_ALL
 import org.videolan.vlc.util.ContextOption.CTX_PLAY_AS_AUDIO
+import org.videolan.vlc.util.ContextOption.CTX_PLAY_FROM_START
 import org.videolan.vlc.util.ContextOption.CTX_PLAY_NEXT
 import org.videolan.vlc.util.ContextOption.CTX_SET_RINGTONE
+import org.videolan.vlc.util.ContextOption.CTX_SHARE
+import org.videolan.vlc.util.ContextOption.Companion.createCtxTrackFlags
+import org.videolan.vlc.util.ContextOption.Companion.createCtxVideoFlags
 import org.videolan.vlc.util.generateResolutionClass
-import org.videolan.vlc.util.FlagSet
+import org.videolan.vlc.util.isOTG
+import org.videolan.vlc.util.isSD
 import org.videolan.vlc.util.isSchemeSMB
-import org.videolan.vlc.gui.InfoActivity
+import org.videolan.vlc.util.share
+import org.videolan.vlc.util.showParentFolder
+import org.videolan.vlc.viewmodels.DisplaySettingsViewModel
 import java.io.File
 
 class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.OnTabSelectedListener {
 
     override val hasTabs = true
 
+    private val displaySettingsViewModel: DisplaySettingsViewModel by activityViewModels()
     private lateinit var recyclerView: RecyclerView
     private lateinit var emptyView: View
     private lateinit var gridLayoutManager: GridLayoutManager
@@ -72,8 +101,11 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
     private var filterQuery: String? = null
 
     private var displayInCards = true
-    private var sortMode = 0
+    private var currentSort = Medialibrary.SORT_ALPHA
+    private var currentSortDesc = false
     private var onlyFavorites = false
+    private var videoThumbPx = 480
+    private var audioThumbPx = 320
 
     sealed class HomeEntry {
         data class Header(val title: String) : HomeEntry()
@@ -96,7 +128,8 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
         super.onViewCreated(view, savedInstanceState)
         val prefs = Settings.getInstance(requireContext())
         displayInCards = prefs.getBoolean(KEY_HOME_CARDS, true)
-        sortMode = prefs.getInt(KEY_HOME_SORT, 0)
+        currentSort = prefs.getInt(KEY_HOME_SORT, Medialibrary.SORT_ALPHA)
+        currentSortDesc = prefs.getBoolean(KEY_HOME_SORT_DESC, false)
         onlyFavorites = prefs.getBoolean(KEY_HOME_FAVS, false)
 
         recyclerView = view.findViewById(R.id.home_recycler)
@@ -106,7 +139,9 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
         swipeRefreshLayout.setProgressViewOffset(false, (-64 * density).toInt(), (48 * density).toInt())
         swipeRefreshLayout.setOnRefreshListener { loadMedia() }
 
-        val initialSpans = computeTotalSpans(resources.displayMetrics.widthPixels)
+        val initW = resources.displayMetrics.widthPixels
+        val initialSpans = computeTotalSpans(initW)
+        updateThumbWidths(initW, initialSpans)
         gridLayoutManager = GridLayoutManager(requireContext(), initialSpans)
         gridLayoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
             override fun getSpanSize(position: Int): Int {
@@ -125,22 +160,36 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
             val newW = r - l
             if (newW > 0 && newW != or - ol) {
                 val newSpans = computeTotalSpans(newW)
+                updateThumbWidths(newW, newSpans)
                 if (gridLayoutManager.spanCount != newSpans) {
                     gridLayoutManager.spanCount = newSpans
                     v.post { recyclerView.requestLayout() }
                 }
             }
         }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            displaySettingsViewModel.settingChangeFlow
+                .flowWithLifecycle(viewLifecycleOwner.lifecycle, Lifecycle.State.STARTED)
+                .collect {
+                    if (isResumed && it.key != "init") {
+                        onHomeDisplaySettingChanged(it.key, it.value)
+                        displaySettingsViewModel.consume()
+                    }
+                }
+        }
     }
 
     private fun computeTotalSpans(widthPx: Int): Int {
-        val availDp = widthPx / resources.displayMetrics.density
-        val videoCols = when {
-            availDp >= 1050f -> 4
-            availDp >= 680f -> 3
-            else -> 2
-        }
+        val thumbW = resources.getDimensionPixelSize(R.dimen.grid_card_thumb_width).coerceAtLeast(1)
+        val videoCols = (widthPx / thumbW).coerceIn(2, 3)
         return videoCols * 2
+    }
+
+    private fun updateThumbWidths(widthPx: Int, totalSpans: Int) {
+        val videoCols = (totalSpans / 2).coerceAtLeast(2)
+        videoThumbPx = (widthPx / videoCols).coerceAtLeast(480)
+        audioThumbPx = (widthPx / totalSpans.coerceAtLeast(4)).coerceAtLeast(320)
     }
 
     override fun onStart() {
@@ -153,7 +202,7 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
 
     override fun onStop() {
         super.onStop()
-        teardownTabs()
+        tabLayout?.removeOnTabSelectedListener(this)
     }
 
     private fun setupTabs() {
@@ -167,10 +216,6 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
             tl.addTab(tl.newTab().setText(getString(R.string.audio)), currentSubTab == 2)
             tl.addOnTabSelectedListener(this)
         }
-    }
-
-    private fun teardownTabs() {
-        tabLayout?.removeOnTabSelectedListener(this)
     }
 
     override fun onTabSelected(tab: TabLayout.Tab) {
@@ -211,56 +256,58 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
                 true
             }
             R.id.ml_menu_display_options -> {
-                showHomeDisplayOptionsDialog()
+                val settings = Settings.getInstance(requireContext())
+                val sorts = arrayListOf(
+                    Medialibrary.SORT_ALPHA,
+                    Medialibrary.SORT_FILENAME,
+                    Medialibrary.SORT_DURATION,
+                    Medialibrary.SORT_RELEASEDATE,
+                    Medialibrary.SORT_LASTMODIFICATIONDATE,
+                    Medialibrary.SORT_FILESIZE,
+                    Medialibrary.SORT_INSERTIONDATE
+                )
+                DisplaySettingsDialog.newInstance(
+                    displayInCards = displayInCards,
+                    onlyFavs = onlyFavorites,
+                    sorts = sorts,
+                    currentSort = currentSort,
+                    currentSortDesc = currentSortDesc,
+                    videoGroup = null,
+                    defaultPlaybackActions = DefaultPlaybackActionMediaType.VIDEO.getDefaultPlaybackActions(settings),
+                    defaultActionType = getString(DefaultPlaybackActionMediaType.VIDEO.title)
+                ).show(requireActivity().supportFragmentManager, "DisplaySettingsDialog")
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
     }
 
-    private fun showHomeDisplayOptionsDialog() {
-        val viewModeLabel = if (displayInCards) getString(R.string.display_in_list) else getString(R.string.display_in_grid)
-        val favLabel = (if (onlyFavorites) "✓ " else "") + getString(R.string.favorites)
-        val items = arrayOf(
-            viewModeLabel,
-            (if (sortMode == 0) "✓ " else "") + getString(R.string.sortby_name),
-            (if (sortMode == 1) "✓ " else "") + getString(R.string.sortby_date),
-            (if (sortMode == 2) "✓ " else "") + getString(R.string.sortby_length),
-            favLabel
-        )
-        AlertDialog.Builder(requireContext())
-            .setTitle(R.string.display_settings)
-            .setItems(items) { _, which ->
-                val prefs = Settings.getInstance(requireContext())
-                when (which) {
-                    0 -> {
-                        displayInCards = !displayInCards
-                        prefs.edit().putBoolean(KEY_HOME_CARDS, displayInCards).apply()
-                        rebuildVisibleList()
-                    }
-                    1 -> {
-                        sortMode = 0
-                        prefs.edit().putInt(KEY_HOME_SORT, sortMode).apply()
-                        loadMedia()
-                    }
-                    2 -> {
-                        sortMode = 1
-                        prefs.edit().putInt(KEY_HOME_SORT, sortMode).apply()
-                        loadMedia()
-                    }
-                    3 -> {
-                        sortMode = 2
-                        prefs.edit().putInt(KEY_HOME_SORT, sortMode).apply()
-                        loadMedia()
-                    }
-                    4 -> {
-                        onlyFavorites = !onlyFavorites
-                        prefs.edit().putBoolean(KEY_HOME_FAVS, onlyFavorites).apply()
-                        loadMedia()
-                    }
-                }
+    private fun onHomeDisplaySettingChanged(key: String, value: Any) {
+        val settings = Settings.getInstance(requireContext())
+        when (key) {
+            DISPLAY_IN_CARDS -> {
+                displayInCards = value as Boolean
+                settings.putSingle(KEY_HOME_CARDS, displayInCards)
+                rebuildVisibleList()
             }
-            .show()
+            ONLY_FAVS -> {
+                onlyFavorites = value as Boolean
+                settings.putSingle(KEY_HOME_FAVS, onlyFavorites)
+                loadMedia()
+            }
+            CURRENT_SORT -> {
+                @Suppress("UNCHECKED_CAST")
+                val sort = value as Pair<Int, Boolean>
+                currentSort = sort.first
+                currentSortDesc = sort.second
+                settings.putSingle(KEY_HOME_SORT, currentSort)
+                settings.putSingle(KEY_HOME_SORT_DESC, currentSortDesc)
+                loadMedia()
+            }
+            DEFAULT_ACTIONS -> {
+                settings.putSingle(DefaultPlaybackActionMediaType.VIDEO.defaultActionKey, (value as DefaultPlaybackAction).name)
+            }
+        }
     }
 
     override fun onFabPlayClick(view: View) {
@@ -284,20 +331,26 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
         rebuildVisibleList()
     }
 
+    private fun isActuallyAudio(media: MediaWrapper): Boolean {
+        if (media.type == MediaWrapper.TYPE_AUDIO) return true
+        val rawName = (media.fileName ?: media.uri?.lastPathSegment ?: media.title ?: "").lowercase()
+        val ext = rawName.substringAfterLast('.', "")
+        return ext in AUDIO_EXTENSIONS
+    }
+
     private fun loadMedia() {
         viewLifecycleOwner.lifecycleScope.launch {
             val ml = Medialibrary.getInstance()
-            val mlSort = when (sortMode) {
-                1 -> Medialibrary.SORT_LASTMODIFICATIONDATE
-                2 -> Medialibrary.SORT_DURATION
-                else -> Medialibrary.SORT_ALPHA
-            }
-            val desc = sortMode == 1 || sortMode == 2
             val (videos, audios) = withContext(Dispatchers.IO) {
                 if (ml.isInitiated) {
-                    val v = ml.getVideos(mlSort, desc, Settings.includeMissing, onlyFavorites).toList()
-                    val a = ml.getAudio(mlSort, desc, Settings.includeMissing, onlyFavorites).toList()
-                    v to a
+                    val rawV = ml.getVideos(currentSort, currentSortDesc, Settings.includeMissing, onlyFavorites).toList()
+                    val rawA = ml.getAudio(currentSort, currentSortDesc, Settings.includeMissing, onlyFavorites).toList()
+                    val misplacedAudios = rawV.filter { isActuallyAudio(it) }
+                    val cleanVideos = rawV.filterNot { isActuallyAudio(it) }
+                    val seenUris = rawA.mapTo(HashSet()) { it.uri.toString() }
+                    val mergedAudios = ArrayList(rawA)
+                    misplacedAudios.forEach { if (seenUris.add(it.uri.toString())) mergedAudios.add(it) }
+                    cleanVideos to mergedAudios
                 } else {
                     emptyList<MediaWrapper>() to emptyList<MediaWrapper>()
                 }
@@ -306,6 +359,7 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
             allAudios = audios
             rebuildVisibleList()
             swipeRefreshLayout.isRefreshing = false
+            displaySettingsViewModel.lockSorts(false)
         }
     }
 
@@ -347,16 +401,22 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
     }
 
     private fun openItemContext(position: Int, media: MediaWrapper, isVideo: Boolean) {
-        val flags = FlagSet(ContextOption::class.java).apply {
-            add(CTX_PLAY)
-            if (isVideo) add(CTX_PLAY_AS_AUDIO)
-            add(CTX_APPEND)
-            add(CTX_PLAY_NEXT)
-            add(CTX_ADD_TO_PLAYLIST)
-            add(CTX_INFORMATION)
-            if (isVideo) add(CTX_DOWNLOAD_SUBTITLES) else add(CTX_SET_RINGTONE)
-            add(if (media.isFavorite) CTX_FAV_REMOVE else CTX_FAV_ADD)
-            add(CTX_DELETE)
+        val flags = if (isVideo) {
+            createCtxVideoFlags().apply {
+                add(if (media.isFavorite) CTX_FAV_REMOVE else CTX_FAV_ADD)
+                add(if (media.seen > 0) CTX_MARK_AS_UNPLAYED else CTX_MARK_AS_PLAYED)
+                if (media.time != 0L) add(CTX_PLAY_FROM_START)
+                add(CTX_ADD_GROUP)
+                if (media.uri.retrieveParent() != null) add(CTX_GO_TO_FOLDER)
+            }
+        } else {
+            createCtxTrackFlags().apply {
+                remove(CTX_GO_TO_ALBUM)
+                remove(CTX_GO_TO_ARTIST)
+                add(CTX_PLAY)
+                add(if (media.isFavorite) CTX_FAV_REMOVE else CTX_FAV_ADD)
+                if (media.uri.retrieveParent() == null) remove(CTX_GO_TO_FOLDER)
+            }
         }
         showContext(requireActivity(), this, position, media, flags)
     }
@@ -366,6 +426,12 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
         val act = activity ?: return
         when (option) {
             CTX_PLAY -> MediaUtils.openMedia(act, media)
+            CTX_PLAY_FROM_START -> { media.addFlags(MediaWrapper.MEDIA_FROM_START); MediaUtils.openMedia(act, media) }
+            CTX_PLAY_ALL -> {
+                val list = if (adapter.isVideoAt(position)) allVideos else allAudios
+                val idx = list.indexOfFirst { it.id == media.id }.coerceAtLeast(0)
+                if (list.isNotEmpty()) MediaUtils.openList(act, list, idx)
+            }
             CTX_PLAY_AS_AUDIO -> {
                 media.addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
                 MediaUtils.openMedia(act, media)
@@ -375,6 +441,18 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
             CTX_ADD_TO_PLAYLIST -> act.addToPlaylist(media.tracks, SavePlaylistDialog.KEY_NEW_TRACKS)
             CTX_DOWNLOAD_SUBTITLES -> MediaUtils.getSubs(act, media)
             CTX_SET_RINGTONE -> act.setRingtone(media)
+            CTX_SHARE -> viewLifecycleOwner.lifecycleScope.launch { (act as AppCompatActivity).share(media) }
+            CTX_ADD_SHORTCUT -> viewLifecycleOwner.lifecycleScope.launch { act.createShortcut(media) }
+            CTX_ADD_GROUP -> act.addToGroup(listOf(media), true)
+            CTX_GO_TO_FOLDER -> showParentFolder(media)
+            CTX_MARK_AS_PLAYED -> viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                media.markAsPlayed()
+                withContext(Dispatchers.Main) { loadMedia() }
+            }
+            CTX_MARK_AS_UNPLAYED -> viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                media.setPlayCount(0L)
+                withContext(Dispatchers.Main) { loadMedia() }
+            }
             CTX_INFORMATION -> {
                 val i = Intent(act, InfoActivity::class.java)
                 i.putExtra(AudioBrowserFragment.TAG_ITEM, media)
@@ -444,6 +522,8 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
             }
         }
 
+        fun isVideoAt(position: Int): Boolean = position in data.indices && data[position] is HomeEntry.VideoItem
+
         override fun getItemCount() = data.size
 
         override fun getItemViewType(position: Int) = when (data[position]) {
@@ -482,7 +562,7 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
                         holder.duration.text = dur
                         holder.duration.visibility = if (dur.isEmpty()) View.GONE else View.VISIBLE
                         holder.thumb.setImageDrawable(null)
-                        loadImage(holder.thumb, media)
+                        loadImage(holder.thumb, media, imageWidth = videoThumbPx, card = true)
                         holder.itemView.setOnClickListener { MediaUtils.openMedia(requireContext(), media) }
                         holder.itemView.setOnLongClickListener {
                             openItemContext(holder.bindingAdapterPosition, media, true)
@@ -497,7 +577,7 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
                         holder.meta.text = metaParts.joinToString(" · ")
                         holder.sd.visibility = if (media.uri.isSD()) View.VISIBLE else View.GONE
                         holder.thumb.setImageDrawable(null)
-                        loadImage(holder.thumb, media)
+                        loadImage(holder.thumb, media, imageWidth = 320, card = true)
                         holder.itemView.setOnClickListener { MediaUtils.openMedia(requireContext(), media) }
                         holder.itemView.setOnLongClickListener {
                             openItemContext(holder.bindingAdapterPosition, media, true)
@@ -519,7 +599,7 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
                         holder.duration.text = dur
                         holder.duration.visibility = if (dur.isEmpty()) View.GONE else View.VISIBLE
                         holder.cover.setImageDrawable(null)
-                        loadImage(holder.cover, media)
+                        loadImage(holder.cover, media, imageWidth = audioThumbPx, card = true)
                         holder.itemView.setOnClickListener { MediaUtils.openMedia(requireContext(), media) }
                         holder.itemView.setOnLongClickListener {
                             openItemContext(holder.bindingAdapterPosition, media, false)
@@ -534,7 +614,7 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
                         holder.subtitle.visibility = if (sub.isEmpty()) View.GONE else View.VISIBLE
                         holder.duration.text = dur
                         holder.cover.setImageDrawable(null)
-                        loadImage(holder.cover, media)
+                        loadImage(holder.cover, media, imageWidth = 192, card = false)
                         holder.itemView.setOnClickListener { MediaUtils.openMedia(requireContext(), media) }
                         holder.itemView.setOnLongClickListener {
                             openItemContext(holder.bindingAdapterPosition, media, false)
@@ -597,7 +677,9 @@ class HomeFragment : BaseFragment(), Filterable, CtxActionReceiver, TabLayout.On
         private const val TYPE_AUDIO_GRID = 3
         private const val TYPE_AUDIO_LIST = 4
         private const val KEY_HOME_CARDS = "mlp_home_in_cards"
-        private const val KEY_HOME_SORT = "mlp_home_sort_mode"
+        private const val KEY_HOME_SORT = "mlp_home_sort_mode_ml"
+        private const val KEY_HOME_SORT_DESC = "mlp_home_sort_desc"
         private const val KEY_HOME_FAVS = "mlp_home_only_favs"
+        private val AUDIO_EXTENSIONS = setOf("mp3", "m4a", "aac", "wav", "flac", "ogg", "opus", "wma", "amr", "mid", "midi")
     }
 }

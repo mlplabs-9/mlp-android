@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import org.videolan.vlc.R
 
 class AutoFitRecyclerView : RecyclerView {
 
@@ -36,12 +37,8 @@ class AutoFitRecyclerView : RecyclerView {
     }
 
     private fun computeVideoColumns(widthPx: Int): Int {
-        val availDp = widthPx / resources.displayMetrics.density
-        return when {
-            availDp >= 1050f -> 4
-            availDp >= 680f -> 3
-            else -> 2
-        }
+        val thumbW = resources.getDimensionPixelSize(R.dimen.grid_card_thumb_width).coerceAtLeast(1)
+        return (widthPx / thumbW).coerceIn(2, 3)
     }
 
     override fun onMeasure(widthSpec: Int, heightSpec: Int) {

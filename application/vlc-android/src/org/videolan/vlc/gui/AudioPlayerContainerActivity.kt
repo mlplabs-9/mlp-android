@@ -386,7 +386,7 @@ open class AudioPlayerContainerActivity : BaseActivity(), KeycodeListener, Sched
                 val translationpercent = min(1f, max(0f, slideOffset))
                 bottomBehavior?.let { bottomBehavior ->
                     bottomBar?.let { bottomBar ->
-                        val translation = min((translationpercent * audioPlayerContainer.height / 2), bottomBar.height.toFloat()) - if (isTablet()) topInset else 0
+                        val translation = (min((translationpercent * audioPlayerContainer.height / 2), bottomBar.height.toFloat()) - if (isTablet()) topInset else 0).coerceAtLeast(0F)
                         bottomBehavior.translate(bottomBar, translation)
                     }
                 }
@@ -396,7 +396,7 @@ open class AudioPlayerContainerActivity : BaseActivity(), KeycodeListener, Sched
                 onPlayerStateChanged(bottomSheet, newState)
                 hideStatusIfNeeded(newState)
                 audioPlayer.onStateChanged(newState)
-                if (newState == STATE_COLLAPSED || newState == STATE_HIDDEN) removeTipViewIfDisplayed()
+                if (newState == STATE_COLLAPSED || newState == STATE_HIDDEN) { removeTipViewIfDisplayed(); if (!isTablet()) bottomBar?.translationY = 0F }
                 updateFragmentMargins(newState)
                 applyMarginToProgressBar(playerBehavior.peekHeight)
                 setContentBottomPadding()
